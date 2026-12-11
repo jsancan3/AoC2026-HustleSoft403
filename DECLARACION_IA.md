@@ -1,19 +1,21 @@
 # Declaración de Autoría y Uso de IA
 
 **Asignatura:** Programación (PRA) - Curso 2026/2027  
-**Entrega:** Advent of Code 2026 (Entrega 1/2 - Progreso)  
-**Grupo:** Jordi Sánchez Canet, Nicolás Estarlich Cuquerella y Hugo García Álvarez  
+**Actividad:** Advent of Code 2026 (Entrega 1/2)  
+**Integrantes:** Jordi Sánchez Canet, Nicolás Estarlich Cuquerella y Hugo García Álvarez  
 
 ## ¿Hemos usado IA?
 
-- [X] **SÍ** hemos usado herramientas de IA como apoyo en esta entrega.
-- [ ] **NO** hemos usado IA.
+- [X] **SÍ** hemos utilizado herramientas de IA.
+- [ ] **NO** hemos utilizado herramientas de IA.
 
-## ¿Para qué la hemos usado exactamente?
+## Cómo la hemos usado
 
-Durante estos días hemos usado IA (ChatGPT / Gemini) como ayuda cuando nos atascábamos, pero todo el código lo hemos picado, adaptado, compilado y probado nosotros tres con nuestros propios inputs:
+Hemos usado bastante la IA (ChatGPT y Google Gemini) como apoyo durante todo el proceso porque varios problemas (sobre todo las Partes 2) se nos complicaban bastante:
 
-- **Dudas de C++ y librerías:** preguntar cómo se usaban bien algunas estructuras de la STL (`unordered_set`, `priority_queue`, `queue`), cómo leer ficheros pasando argumentos por terminal o cómo evitar que los números se desbordaran usando `long long` o `__int128`.
-- **Pensar enfoques y ver si cumplíamos el temario:** contrastar si nuestra idea para cada día entraba bien en los bloques de PRA (Árboles, Hash, Programación Dinámica, Grafos y Divide y Vencerás) y comprobar que la complejidad no se fuera de madre en la Parte 2.
-- **Cazar fallos (debugging):** cuando un programa nos daba bien en el ejemplo pequeño pero fallaba o tardaba demasiado con el `input.txt` real, la usamos para revisar condiciones de parada, límites de arrays o por qué nos hacía bucle infinito.
-- **Organizar el repo:** ayuda para montar el `Makefile` y dejar bien estructurada la explicación de este `README.md`.
+- **Para arrancar y plantear los problemas:** cuando no sabíamos muy bien por dónde coger un día o cómo meterle una técnica del temario (árboles, tablas hash, grafos, etc.), le pedíamos ideas y ejemplos de cómo enfocarlo.
+- **Ayuda escribiendo el código:** la usamos para sacar la estructura base de varios programas y para ver cómo se usaban algunas cosas de C++ que no dominamos tanto (como `unordered_set`, `priority_queue` o leer ficheros por argumentos), y luego nosotros íbamos modificando y adaptando el código.
+- **Arreglar fallos:** cuando algo no nos compilaba, se quedaba pillado o tardaba mucho con el `input.txt` real, le pasábamos el error para que nos ayudara a ver qué estaba fallando.
+- **Montar el repo:** también nos echó una mano para hacer el `Makefile` y organizar un poco el `README.md`.
+
+Aunque nos hemos apoyado bastante en la IA para sacar partes del código y resolver dudas, los tres hemos revisado lo que hacía cada programa, lo hemos adaptado, compilado y probado por nuestra cuenta con nuestros propios inputs.
