@@ -62,7 +62,6 @@ bool cargarReglas(const string& ruta, TablaHash& tabla) {
     return true;
 }
 
-// Recursion con memoizacion guardada en la propia tabla hash
 bool calcularCoords(const string& nombre, TablaHash& tabla, long long& outX, long long& outY) {
     Regla* r = tabla.buscar(nombre);
     if (r == nullptr) return false;
