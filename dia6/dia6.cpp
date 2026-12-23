@@ -1,171 +1,141 @@
-#include <iostream>
-#include <fstream>
-#include <sstream>
-#include <vector>
-#include <queue>
-#include <string>
-#include <unordered_map>
-#include <unordered_set>
 #include <cmath>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "Grafo.h"
 
 using namespace std;
 
-struct Punt2D {
-    long long x, y;
-};
+Coord sacarPosGrid(int idx, const vector<int>& d0, const vector<int>& d1, int lado) {
+    Coord p;
+    p.x = (d0[idx] + d1[idx] - (lado - 1)) / 2;
+    p.y = (d0[idx] - d1[idx] + (lado - 1)) / 2;
+    return p;
+}
 
-class GrafLlums {
-private:
-    unordered_map<int, unordered_set<int>> adj;
-
-    // BFS estandard per a traure la distancia minima des d'un node
-    unordered_map<int, int> bfsDistancies(int origen) const {
-        unordered_map<int, int> dist;
-        queue<int> cua;
-
-        dist[origen] = 0;
-        cua.push(origen);
-
-        while (!cua.empty()) {
-            int u = cua.front();
-            cua.pop();
-
-            auto it = adj.find(u);
-            if (it == adj.end()) continue;
-
-            for (int v : it->second) {
-                if (!dist.count(v)) {
-                    dist[v] = dist[u] + 1;
-                    cua.push(v);
-                }
-            }
-        }
-        return dist;
+bool cargarGrafo(const string& ruta, Grafo& grafo) {
+    ifstream fich(ruta);
+    if (!fich.is_open()) {
+        return false;
     }
 
-    // Reconstruim (fila, col) amb la distancia BFS a dos cantonades adjacents
-    unordered_map<int, Punt2D> posicionsGrid() const {
-        int n = adj.size();
-        int costat = (int)llround(sqrt(n));
+    string linea;
+    while (getline(fich, linea)) {
+        if (!linea.empty() && linea.back() == '\r') linea.pop_back();
+        if (linea.empty()) continue;
 
-        vector<int> cantonades;
-        for (const auto& par : adj) {
-            if (par.second.size() == 2) {
-                cantonades.push_back(par.first);
+        size_t posGuion = linea.find('-');
+        if (posGuion == string::npos) continue;
+
+        int u = stoi(linea.substr(0, posGuion));
+        stringstream ss(linea.substr(posGuion + 1));
+        string trozo;
+        while (getline(ss, trozo, ',')) {
+            if (!trozo.empty()) {
+                grafo.agregarArista(u, stoi(trozo));
             }
         }
-
-        int c0 = cantonades[0];
-        auto d0 = bfsDistancies(c0);
-
-        int c1 = -1;
-        for (int c : cantonades) {
-            if (c != c0 && d0[c] == costat - 1) {
-                c1 = c;
-                break;
-            }
-        }
-        auto d1 = bfsDistancies(c1);
-
-        unordered_map<int, Punt2D> pos;
-        for (const auto& par : adj) {
-            int id = par.first;
-            int r = (d0[id] + d1[id] - (costat - 1)) / 2;
-            int c = (d0[id] - d1[id] + (costat - 1)) / 2;
-            pos[id] = {r, c};
-        }
-        return pos;
     }
-
-public:
-    void afegirAresta(int u, int v) {
-        adj[u].insert(v);
-        adj[v].insert(u);
-    }
-
-    // Part 1: node que esta a la mateixa distancia de les 4 cantonades
-    int llumCentral() const {
-        int n = adj.size();
-        int costat = (int)llround(sqrt(n));
-        int radi = costat - 1;
-
-        vector<unordered_map<int, int>> distCantonades;
-        for (const auto& par : adj) {
-            if (par.second.size() == 2) {
-                distCantonades.push_back(bfsDistancies(par.first));
-            }
-        }
-
-        for (const auto& par : adj) {
-            int id = par.first;
-            bool esCentre = true;
-            for (int k = 0; k < (int)distCantonades.size(); k++) {
-                if (distCantonades[k][id] != radi) {
-                    esCentre = false;
-                    break;
-                }
-            }
-            if (esCentre) return id;
-        }
-        return -1;
-    }
-
-    // Part 2: transformacio lineal a partir de les 3 llums de referencia (1, 2 i 3)
-    Punt2D coordenadaFinal(int objectiu, Punt2D ref1, Punt2D ref2, Punt2D ref3) const {
-        auto pos = posicionsGrid();
-
-        Punt2D p1 = pos[1], p2 = pos[2], p3 = pos[3], pObj = pos[objectiu];
-
-        long long dr1 = p1.x - p3.x, dc1 = p1.y - p3.y;
-        long long dr2 = p2.x - p3.x, dc2 = p2.y - p3.y;
-        long long det = dr1 * dc2 - dr2 * dc1;
-
-        long long dX1 = ref1.x - ref3.x, dX2 = ref2.x - ref3.x;
-        long long a = (dX1 * dc2 - dX2 * dc1) / det;
-        long long b = (dr1 * dX2 - dr2 * dX1) / det;
-
-        long long dY1 = ref1.y - ref3.y, dY2 = ref2.y - ref3.y;
-        long long d = (dY1 * dc2 - dY2 * dc1) / det;
-        long long e = (dr1 * dY2 - dr2 * dY1) / det;
-
-        long long xFinal = ref3.x + a * (pObj.x - p3.x) + b * (pObj.y - p3.y);
-        long long yFinal = ref3.y + d * (pObj.x - p3.x) + e * (pObj.y - p3.y);
-
-        return {xFinal, yFinal};
-    }
-};
+    fich.close();
+    return true;
+}
 
 int main(int argc, char* argv[]) {
     string ruta = (argc > 1) ? argv[1] : "input.txt";
-    ifstream in(ruta);
-    if (!in.is_open()) {
-        cerr << "No s'ha pogut obrir " << ruta << "\n";
+    Grafo grafo;
+    if (!cargarGrafo(ruta, grafo)) {
+        cerr << "Error abriendo " << ruta << endl;
         return 1;
     }
 
-    GrafLlums graf;
-    string linia;
-    while (getline(in, linia)) {
-        if (!linia.empty() && linia.back() == '\r') linia.pop_back();
-        if (linia.empty()) continue;
+    int n = grafo.numNodos();
+    int lado = (int)llround(sqrt((double)n));
 
-        size_t guio = linia.find('-');
-        if (guio == string::npos) continue;
+    // Las 4 esquinas son los unicos nodos con grado 2
+    vector<int> esquinas;
+    for (int i = 0; i < n; i++) {
+        if (grafo.grado(i) == 2) {
+            esquinas.push_back(i);
+        }
+    }
+    if (esquinas.size() < 4) {
+        cerr << "No se encontraron las 4 esquinas del tablero" << endl;
+        return 1;
+    }
 
-        int u = stoi(linia.substr(0, guio));
-        stringstream ss(linia.substr(guio + 1));
-        string item;
-        while (getline(ss, item, ',')) {
-            if (!item.empty()) {
-                graf.afegirAresta(u, stoi(item));
+    vector<vector<int>> distEsquinas;
+    for (size_t i = 0; i < esquinas.size(); i++) {
+        distEsquinas.push_back(grafo.bfsDistancias(esquinas[i]));
+    }
+
+    // Parte 1: la luz central esta a distancia (lado - 1) de las 4 esquinas
+    int centro = -1;
+    for (int i = 0; i < n; i++) {
+        bool vale = true;
+        for (size_t k = 0; k < distEsquinas.size(); k++) {
+            if (distEsquinas[k][i] != lado - 1) {
+                vale = false;
+                break;
             }
+        }
+        if (vale) {
+            centro = grafo.getId(i);
+            break;
+        }
+    }
+    cout << "Parte 1: " << centro << endl;
+
+    // Parte 2: usamos dos esquinas del mismo borde para obtener (fila, col)
+    int idxAdyacente = -1;
+    for (size_t i = 1; i < esquinas.size(); i++) {
+        if (distEsquinas[0][esquinas[i]] == lado - 1) {
+            idxAdyacente = (int)i;
+            break;
         }
     }
 
-    Punt2D res2 = graf.coordenadaFinal(2026, {47, 30}, {29, 59}, {56, 35});
+    int id1 = grafo.getIndice(1);
+    int id2 = grafo.getIndice(2);
+    int id3 = grafo.getIndice(3);
+    int idObj = grafo.getIndice(2026);
+    if (idxAdyacente == -1 || id1 == -1 || id2 == -1 || id3 == -1 || idObj == -1) {
+        cerr << "Faltan luces de referencia (1, 2, 3 o 2026) para la Parte 2" << endl;
+        return 1;
+    }
 
-    cout << "Part 1: " << graf.llumCentral() << "\n";
-    cout << "Part 2: " << res2.x << "," << res2.y << "\n";
+    Coord p1 = sacarPosGrid(id1, distEsquinas[0], distEsquinas[idxAdyacente], lado);
+    Coord p2 = sacarPosGrid(id2, distEsquinas[0], distEsquinas[idxAdyacente], lado);
+    Coord p3 = sacarPosGrid(id3, distEsquinas[0], distEsquinas[idxAdyacente], lado);
+    Coord pObj = sacarPosGrid(idObj, distEsquinas[0], distEsquinas[idxAdyacente], lado);
+
+    // Coordenadas objetivo del enunciado: 1->(47,30), 2->(29,59), 3->(56,35)
+    long long dr1 = p1.x - p3.x;
+    long long dc1 = p1.y - p3.y;
+    long long dr2 = p2.x - p3.x;
+    long long dc2 = p2.y - p3.y;
+    long long det = dr1 * dc2 - dr2 * dc1;
+    if (det == 0) {
+        cerr << "Las luces de referencia son colineales" << endl;
+        return 1;
+    }
+
+    long long dx1 = 47 - 56;
+    long long dx2 = 29 - 56;
+    long long a = (dx1 * dc2 - dx2 * dc1) / det;
+    long long b = (dr1 * dx2 - dr2 * dx1) / det;
+
+    long long dy1 = 30 - 35;
+    long long dy2 = 59 - 35;
+    long long d = (dy1 * dc2 - dy2 * dc1) / det;
+    long long e = (dr1 * dy2 - dr2 * dy1) / det;
+
+    long long xFinal = 56 + a * (pObj.x - p3.x) + b * (pObj.y - p3.y);
+    long long yFinal = 35 + d * (pObj.x - p3.x) + e * (pObj.y - p3.y);
+
+    cout << "Parte 2: " << xFinal << "," << yFinal << endl;
 
     return 0;
 }
