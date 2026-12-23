@@ -1,47 +1,51 @@
-#include <algorithm>
-#include <fstream>
 #include <iostream>
-#include <string>
+#include <fstream>
 #include <vector>
-
+#include <algorithm>
+#include <string>
 #include "ABB.h"
 
 using namespace std;
 
-bool compararVegades(const Registre& a, const Registre& b) {
-    return a.vegades < b.vegades;
+bool ordena(const Registre& r1, const Registre& r2) {
+    return r1.vegades < r2.vegades;
 }
 
 int main(int argc, char* argv[]) {
-    string nomFitxer = (argc > 1) ? argv[1] : "input.txt";
-    ifstream fitxer(nomFitxer);
-    if (!fitxer.is_open()) {
-        cerr << "No s'ha pogut obrir " << nomFitxer << endl;
+    string nom = "input.txt";
+    if (argc > 1) {
+        nom = argv[1];
+    }
+
+    ifstream f(nom);
+    if (!f.is_open()) {
+        cerr << "No s'ha pogut obrir " << nom << endl;
         return 1;
     }
 
     ABB arbre;
-    long long id;
-    while (fitxer >> id) {
-        arbre.inserir(id);
+    long long x;
+    while (f >> x) {
+        arbre.inserir(x);
     }
-    fitxer.close();
+    f.close();
 
-    vector<Registre> llista;
-    arbre.obtenirRegistres(llista);
-    if (llista.size() < 3) {
+    vector<Registre> regs;
+    arbre.obtenirRegistres(regs);
+
+    if (regs.size() < 3) {
         cerr << "Falten IDs distints al fitxer" << endl;
         return 1;
     }
 
-    sort(llista.begin(), llista.end(), compararVegades);
+    sort(regs.begin(), regs.end(), ordena);
 
-    size_t n = llista.size();
-    long long part1 = llista[n - 1].id * llista[n - 2].id * llista[n - 3].id;
-    long long part2 = llista[0].id * llista[1].id * llista[2].id;
+    int tam = regs.size();
+    long long p1 = regs[tam - 1].id * regs[tam - 2].id * regs[tam - 3].id;
+    long long p2 = regs[0].id * regs[1].id * regs[2].id;
 
-    cout << "Part 1: " << part1 << endl;
-    cout << "Part 2: " << part2 << endl;
+    cout << "Part 1: " << p1 << endl;
+    cout << "Part 2: " << p2 << endl;
 
     return 0;
 }
