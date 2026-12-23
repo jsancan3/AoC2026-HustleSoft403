@@ -7,7 +7,7 @@ Tras los comentarios de la Entrega 1/2 hemos quitado los días 3, 5 y 8 y dejamo
 ## Días entregados
 
 - **Día 1 (Jordi)** - `dia1/dia1.cpp`, `include/ABB.h`
-  Partes 1 y 2. Metemos los IDs en un árbol binario de búsqueda propio que guarda cuántas veces sale cada uno (`vegades`) para no crear nodos repetidos. Luego recorremos en inorden y ordenamos por frecuencia para multiplicar los 3 que más y menos salen. Coste medio `O(n log k)` al insertar y `O(k)` en memoria.
+  Partes 1 y 2. El programa lee una lista de números (IDs) desde un fichero, los guarda en un árbol binario de búsqueda (ABB) para contar cuántas veces aparece cada uno y los vuelca en un vector. Después los ordena de menor a mayor según su frecuencia y calcula dos resultados: el producto de los 3 IDs que más se repiten (Part 1) y el de los 3 que menos se repiten (Part 2).
 
 - **Día 6 (Nico)** - `dia6/dia6.cpp`, `include/Grafo.h`
   Partes 1 y 2. Lo modelamos como grafo no dirigido con listas de adyacencia (`std::map` solo para pasar los IDs a índices). Buscamos las 4 esquinas (grado 2) y lanzamos BFS para sacar el centro (parte 1) y orientar la luz 2026 (parte 2). Coste `O((V + E) log V)` al cargar y `O(V + E)` en los BFS.
