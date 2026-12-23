@@ -14,7 +14,10 @@ En esta versión hemos usado Gemini para:
 - Redactar en limpio el README.md y este archivo.
 
 Prompts principales que usamos:
-- Día 1: cómo montar un ABB propio en C++ que cuente las repeticiones de cada ID para sacar el producto de los 3 más y menos frecuentes.
+- Día 1: mis preguntas a la IA:
+¿Cómo cambio el if del principio para que si no le paso ningún archivo por terminal me abra directamente input.txt?
+En el sort, ¿cómo hago para que en vez de usar la función ordena aparte, ordene los elementos de mayor a menor o directamente con una lambda?
+¿Cómo puedo cambiar los nombres de variables (f, x, regs, tam, p1, p2) para que queden más cortos o más claros sin romper nada?.
 - Día 6: cómo usar BFS desde las esquinas de grado 2 para encontrar la luz del centro y orientar la luz 2026 con las referencias del enunciado.
 - Día 7: cómo resolver SHOVEL sin usar unordered_map, con una tabla hash propia por encadenamiento separado y sin recalcular nodos repetidos.
 - Entrega final: reorganizar dia1, dia6 y dia7 usando cabeceras en include/ a partir del feedback de la Entrega 1/2 y la rúbrica, quitar los días descartados y preparar Makefile, .gitignore y README.
