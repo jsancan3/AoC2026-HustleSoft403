@@ -12,8 +12,9 @@ Tras los comentarios de la Entrega 1/2 hemos quitado los días 3, 5 y 8 y dejamo
 - **Día 6 (Nico)** - `dia6/dia6.cpp`, `include/Grafo.h`
   Partes 1 y 2. Lo modelamos como grafo no dirigido con listas de adyacencia (`std::map` solo para pasar los IDs a índices). Buscamos las 4 esquinas (grado 2) y lanzamos BFS para sacar el centro (parte 1) y orientar la luz 2026 (parte 2). Coste `O((V + E) log V)` al cargar y `O(V + E)` en los BFS.
 
-- **Día 7 (Hugo)** - `dia7/dia7.cpp`, `include/TablaHash.h`
-  Solo parte 1 (`SHOVEL`). Guardamos las reglas en una tabla hash propia con encadenamiento separado y rehashing (sin `unordered_map`) y resolvemos `SHOVEL` de forma recursiva guardando los resultados ya calculados. Coste `O(R)` amortizado al insertar y `O(V + E)` al resolver.
+- **Día 7 - Lava Flows (dia7/dia7.cpp, include/TablaHash.h) - Hugo**
+  Solo Parte 1 (`SHOVEL`). Siguiendo lo que nos comentasteis en la entrega anterior de implementar la estructura completa y no usar `std::unordered_map`, hemos hecho una tabla hash propia con rehashing (ampliando al siguiente número primo cuando sube el factor de carga) para guardar cada regla por su nombre. Después calculamos `SHOVEL` de forma recursiva marcando los nodos ya resueltos (`resuelto`) para no repetir ramas. La Parte 2 no la hemos incluido porque se nos complicaba demasiado y hemos preferido dejar solo lo que entendemos bien.
+  Coste aproximado: O(R) de media al insertar y consultar las R reglas y O(V + E) al resolver `SHOVEL`. Memoria O(R).
 
 ## Compilar y ejecutar
 
